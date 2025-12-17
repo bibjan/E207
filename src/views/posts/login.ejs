@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<main>
+    <h1 style="text-align: center;">Logowanie</h1>
+    
+    <% if (error) { %>
+        <div class="error-message"><%= error %></div>
+    <% } %>
+    
+    <form class="center-form " action="/login" method="POST">
+        <div class="form-group">
+            <label for="username">Nazwa użytkownika:</label>
+            <input type="text" id="username" name="username" required pattern="[a-zA-Z0-9_]{3,20}">
+        </div><br>
+        <div class="form-group">
+            <label for="password">Hasło:</label>
+            <input type="password" id="password" name="password" required minlength="6">
+        </div><br>
+        <button type="submit">Zaloguj się</button>
+    </form>
+    <p style="text-align: center;">Nie masz konta? <a href="/register">Zarejestruj się</a></p>
+</main>
+<%- include('../partials/footer') %>

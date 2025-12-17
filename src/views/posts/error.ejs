@@ -1,0 +1,11 @@
+<%- include('../partials/header') %>
+<main>
+	<div class="error-message">
+		<%= error || 'Wystąpił nieznany błąd.' %>
+	</div>
+	<div class="back-btn">
+		<a href="/login"><button>Wróć do logowania</button></a>
+		<a href="/register"><button>Wróć do rejestracji</button></a>
+	</div>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,29 @@
+Uruchomienie bazy danych MongoDB za pomocą Docker
+
+Uruchom Docker Desktop i w prawym dolnym rogu aplikacji kliknij na ikonę terminala. Wpisz podaną komendę.
+
+Komenda:
+
+docker run -d --name mongo -p 27017:27017 mongo:6.0
+
+Jeśli po wykonaniu komendy pokaże się błąd, że istnieje już kontener o podanej nazwie można go usunąć za pomocą komendy:
+
+docker rm mongo
+
+lub uruchomić już istniejący:
+
+docker start mongo
+
+Opis:
+
+Porty:
+- Port 27017 - domyślny port MongoDB
+- Lewy port (27017) - port na Twoim komputerze (localhost)
+- Prawy port (27017) - port wewnątrz kontenera Docker
+
+Dane logowania:
+- W tej konfiguracji MongoDB działa bez uwierzytelniania
+- URI połączenia: mongodb://localhost:27017
+- Baza danych: posts
+
+Baza danych i kolekcja zostaną utworzone automatycznie przy pierwszym dodaniu danych przez aplikację.

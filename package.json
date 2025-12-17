@@ -1,0 +1,20 @@
+{
+  "name": "forum",
+  "version": "1.0.0",
+  "description": "Forum internetowe do zamieszczania postów na każdy temat. Aplikacja posiada system logowania, dodawania, edytowania i usuwania postów oraz przeglądanie porfilów innych użytkowników.",
+  "license": "MIT",
+  "author": "Michał Griszek",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "express-session": "^1.18.2",
+    "mongodb": "^7.0.0"
+  }
+}

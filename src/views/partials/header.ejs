@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Forum</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    
+<header class="forum-header">
+    <div class="header-left"></div>
+    <div class="header-center">
+        <a href="/">
+            <h1 class="title">FORUM</h1>
+        </a>
+    </div>
+    <div class="header-right">
+        <% if (user) { %>
+            <span class="username"><%= user.username %></span>
+            <a href="/logout"><button class="header-btn">Wyloguj</button></a>
+            <a href="/new"><button class="header-btn">Dodaj post</button></a>
+        <% } else { %>
+            <a href="/login"><button class="header-btn">Zaloguj się</button></a>
+            <a href="/register"><button class="header-btn">Zarejestruj się</button></a>
+        <% } %>
+    </div>
+</header>

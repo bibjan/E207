@@ -1,0 +1,27 @@
+<%- include('../partials/header', { user: userSession }) %>
+<main>
+    <h1 style="text-align: center;"><%= user[0].author %></h1>
+
+<div>
+    <ul class="posts">
+        <% user.forEach(post => { %>
+            <li>
+                <h2><a href="/<%=post.author%>/profile"><%= post.author%></a></h2>
+                <h3><%= post.title %></h3>
+                <div class="content">
+                    <p><%= post.content %></p>
+                    <p class="date"><%= post.createdAt %></p>
+                </div>
+                <% if (userSession && userSession.username === post.author) { %>
+                    <a href="/<%=post._id%>/edit">Edytuj</a>
+                    <form action="/<%= post._id%>/delete" method="POST" style="display: inline;">
+                        <button type="submit">Usuń</button>
+                    </form>
+                <% } %>
+            </li>
+        <% }) %>
+    </ul>
+</div>
+
+</main>
+<%- include('../partials/footer') %>

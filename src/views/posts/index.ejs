@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+<form method="GET" action="/" class="filters">
+    <input class="filter" type="text" name="searchTitle" placeholder="Szukaj po tytule" value="<%= typeof search !== 'undefined' ? search : '' %>" style="width: 100%;" />
+    <input class="filter" type="text" name="searchUser" placeholder="Szukaj po użytkowniku" value="<%= typeof searchUser !== 'undefined' ? searchUser : '' %>" style="width: 100%;" />
+    <select name="sort" style="width: 100%;">
+        <option value="dateDesc" <%= (typeof sort !== 'undefined' && sort === 'dateDesc') ? 'selected' : '' %>>Sortuj po dacie dodania (malejąco)</option>
+        <option value="dateAsc" <%= (typeof sort !== 'undefined' && sort === 'dateAsc') ? 'selected' : '' %>>Sortuj po dacie dodania (rosnąco)</option>
+        <option value="name" <%= (typeof sort !== 'undefined' && sort === 'name') ? 'selected' : '' %>>Sortuj po nazwie użytkownika</option>
+    </select>
+    <button type="submit" style="width: 100%;">Filtruj</button>
+</form>
+<div style="transform: translateY(-200px);">
+    <% if (posts.length === 0) { %>
+        <div class="no-posts">Brak postów do wyświetlenia.</div>
+    <% } else { %>
+        <ul class="posts">
+            <% posts.forEach(post => { %>
+                <li>
+                    <h2><a href="/<%=post.author%>/profile"><%= post.author%></a></h2>
+                    <h3><%= post.title %></h3>
+                    <div class="content">
+                        <p><%= post.content %></p>
+                        <p class="date"><%= post.createdAt %></p>
+                    </div>
+                    <% if (user && user.username === post.author) { %>
+                        <a href="/<%=post._id%>/edit">Edytuj</a>
+                        <form action="/<%= post._id%>/delete" method="POST" style="display: inline;">
+                            <button button type="submit">Usuń</button>
+                        </form>
+                    <% } %>
+                </li>
+            <% }) %>
+        </ul>
+    <% } %>
+</div>
+<%- include("../partials/footer") %>

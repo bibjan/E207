@@ -1,0 +1,9 @@
+<%- include('../partials/header') %>
+<main>
+    <form action="/new" method="POST" class="center-form">
+        <p>Tytuł </p><input type="text" name="title" placeholder="Tytuł" required><br><br>
+        <p>Wpis </p> <textarea rows="15" cols="51" name="content" placeholder="Wpis"></textarea><br><br>
+        <button type="submit">Zapisz</button>
+    </form>
+</main>
+<%- include('../partials/footer') %>
